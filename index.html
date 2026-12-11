@@ -6,8 +6,7 @@
 <meta name="description" content="Newborg Game Labs: small browser games, phone-first with touch controls. Play Finnish Pidro solo against robots.">
 <title>Newborg Game Labs</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#252a2e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F0F6FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Newborg Game Labs">
 <meta property="og:title" content="Newborg Game Labs">
@@ -19,113 +18,142 @@
 <meta property="og:image:alt" content="Newborg Game Labs: Pidro table during bidding, with bid buttons and the player's hand of cards">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-/* Apply the stored theme before first paint (same keys as the script at the end of the page). */
-try{const v=localStorage.getItem("ngl-theme")||localStorage.getItem("nsl-theme");if(v==="light"||v==="dark"||v==="system")document.documentElement.dataset.theme=v}catch(e){}
+/* Apply the stored theme before first paint (same key and rules as the script at the end of the page). */
+(function(){try{var p=localStorage.getItem("yl:theme");if(p!=="light"&&p!=="dark")p="system";var d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=p;r.classList.toggle("dark",d);var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",d?"#080D1A":"#F0F6FF")}catch(e){document.documentElement.classList.add("dark")}})();
 </script>
 <style>
-@font-face{font-family:"Open Sans";src:url(fonts/OpenSans.woff2) format("woff2");font-weight:300 800;font-display:swap}
-/* Modus 2.0 tokens (trimble-oss/modus-wc-2.0, MIT) */
-:root{--blue:#0063a3;--blue-hover:#217cbb;--blue-dark:#0e416c;--hl:#019aeb;
- --bg:#f1f1f6;--surface:#fff;--bar:#fff;--text:#171c1e;--text-low:#464b52;--border:#cbcdd6;--hover:#e9eaf0;--accent:#0063a3;--shadow:0 2px 8px rgba(0,0,0,.12);--badge:#e0f0fa;--badge-text:#0e416c;color-scheme:light}
-html[data-theme=dark]{--bg:#171c1e;--surface:#353a40;--bar:#252a2e;--text:#cbcdd6;--text-low:#a3a6b1;--border:#585c65;--hover:#464b52;--accent:#019aeb;--shadow:0 2px 12px rgba(0,0,0,.45);--badge:#0e416c;--badge-text:#9ad0ef;color-scheme:dark}
-@media (prefers-color-scheme:dark){html[data-theme=system]{--bg:#171c1e;--surface:#353a40;--bar:#252a2e;--text:#cbcdd6;--text-low:#a3a6b1;--border:#585c65;--hover:#464b52;--accent:#019aeb;--shadow:0 2px 12px rgba(0,0,0,.45);--badge:#0e416c;--badge-text:#9ad0ef;color-scheme:dark}}
+/* Yearly Labs "Oceanic Blue" tokens (space-separated HSL so alpha works: hsl(var(--x) / .4)) */
+:root{
+ --background:216 100% 97.1%;--foreground:215 60% 10.8%;--muted:213 87.9% 93.5%;--muted-foreground:214 27.5% 40%;
+ --card:0 0% 100%;--card-foreground:215 60% 10.8%;--primary:200 98% 39.4%;--primary-foreground:0 0% 100%;
+ --primary-hover:201 96.3% 32.2%;--secondary:221 83.2% 53.3%;--border:212 76.3% 88.4%;
+ --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+ --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+ color-scheme:light}
+html.dark{
+ --background:223 52.9% 6.7%;--foreground:208 100% 97.1%;--muted:217 32.6% 17.5%;--muted-foreground:208 34.5% 67.1%;
+ --card:222 47.4% 11.2%;--card-foreground:208 100% 97.1%;--primary:198 93.2% 59.6%;--primary-foreground:223 52.9% 6.7%;
+ --primary-hover:199 95.5% 73.9%;--secondary:213 93.9% 67.8%;--border:214 52% 24.5%;
+ color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;font:14px/1.5 "Open Sans","Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column;overflow-wrap:anywhere}
-header{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));background:var(--bar);box-shadow:var(--shadow);z-index:2}
-header .logo{width:28px;height:28px;color:var(--accent)}
-header h1{font-size:16px;font-weight:600;margin:0;flex:1;min-width:0;line-height:1.3}
-.ico{width:20px;height:20px;display:inline-block;flex:0 0 auto;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;vertical-align:middle}
-.ghost{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;cursor:pointer;flex:0 0 auto}
-.ghost:hover{background:var(--hover)}
-:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
-main{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.intro{margin-bottom:16px}
-.intro h2{margin:0 0 6px;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
-.intro p{margin:0;max-width:70ch;color:var(--text-low);font-size:13px}
+body{margin:0;font:14px/1.5 var(--font);background:hsl(var(--background));color:hsl(var(--foreground));min-height:100dvh;display:flex;flex-direction:column;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:hsl(var(--primary))}
+:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:2px}
+svg{flex:0 0 auto}
+
+/* Header: 48px bar, card background, bottom border */
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;min-height:48px;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:hsl(var(--card));border-bottom:1px solid hsl(var(--border))}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none;border-radius:6px}
+.brand:hover{opacity:.9}
+.brand img{width:20px;height:20px;border-radius:4px;flex:0 0 auto}
+header h1{margin:0;min-width:0;font-size:16px;font-weight:600;line-height:1.2;letter-spacing:-.025em;white-space:nowrap}
+.brand-wordmark{color:hsl(var(--primary));background-image:linear-gradient(90deg,hsl(var(--primary)),hsl(var(--secondary)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pill{display:inline-block;border-radius:6px;background:hsl(var(--primary) / .15);color:hsl(var(--primary));padding:2px 6px;font:600 10px/1 var(--mono);white-space:nowrap}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:hsl(var(--foreground) / .8);cursor:pointer;flex:0 0 auto}
+.icon-btn:hover{background:hsl(var(--muted) / .6);color:hsl(var(--foreground))}
+.icon-btn svg{width:16px;height:16px}
+.icon-btn svg:not(.on){display:none}
+
+main{flex:1;max-width:960px;width:100%;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.intro{margin-bottom:28px}
+.intro h2{margin:0 0 10px;font-size:36px;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.intro p{margin:0;max-width:62ch;color:hsl(var(--muted-foreground));font-size:16px;line-height:1.6}
+
 /* auto-fill (not auto-fit): a lone card keeps a normal card width instead of stretching across the row */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{display:flex;flex-direction:column;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;border:1px solid transparent;min-width:0}
-.card:hover{border-color:var(--accent)}
-.card .shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;background:#171c1e}
-.card .body{display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px;flex:1}
-.card .topline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.card h3{margin:0;font-size:16px;font-weight:600;flex:1;min-width:10ch}
-.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--badge);color:var(--badge-text);font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
-.badge.ver{text-transform:none}
-.card p{margin:0;color:var(--text-low);font-size:12px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:hsl(var(--primary) / .4);box-shadow:0 10px 15px -3px hsl(var(--primary) / .05),0 4px 6px -4px hsl(var(--primary) / .05)}
+.card .shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;background:#0c4328;border-bottom:1px solid hsl(var(--border))}
+.card .body{display:flex;flex-direction:column;gap:10px;padding:16px 20px 20px;flex:1}
+.card .topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.025em;line-height:1.3;min-width:0;transition:color .2s}
+.card:hover h3{color:hsl(var(--primary))}
+.card p{margin:0;color:hsl(var(--foreground) / .6);font-size:14px;line-height:1.625;flex:1}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;background:var(--hover);color:var(--text-low);font-size:11px;font-weight:600}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:13px}
-.btn:hover{background:var(--blue-hover)}
-.btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--border)}
-.btn.secondary:hover{background:var(--hover);border-color:var(--accent)}
-footer{color:var(--text-low);font-size:12px;margin-top:20px;padding-top:12px;border-top:1px solid var(--border)}
-footer p{margin:0 0 4px}
-a{color:var(--accent)}
-/* Touch screens of any width get 44px targets */
-@media (pointer:coarse){.btn,.ghost{min-height:44px}}
+.chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;background:hsl(var(--muted));color:hsl(var(--muted-foreground));font-size:12px;font-weight:500;line-height:1.4}
+.actions{display:flex;margin-top:6px;padding-top:16px;border-top:1px solid hsl(var(--border) / .5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;padding:0 16px;border-radius:6px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 1px 2px rgb(0 0 0 / .05);transition:background-color .15s,transform .15s}
+.btn:hover{background:hsl(var(--primary-hover))}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px}
+
+footer{margin-top:40px;padding-top:16px;border-top:1px solid hsl(var(--border));color:hsl(var(--muted-foreground));font-size:12px;line-height:1.6}
+footer p{margin:0 0 2px}
+footer a{color:inherit;text-underline-offset:2px}
+footer a:hover{color:hsl(var(--primary))}
+
+/* Touch screens of any width get a 44px theme button */
+@media (pointer:coarse){.icon-btn{width:44px;height:44px}}
 /* Tablets / small laptops: two columns */
 @media (min-width:641px) and (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
+ header{padding-right:max(8px,env(safe-area-inset-right));padding-left:max(12px,env(safe-area-inset-left))}
+ .icon-btn{width:44px;height:44px}
  .grid{grid-template-columns:minmax(0,1fr)}
- main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
- .intro h2{font-size:22px}
- .intro p{font-size:14px}
- .btn{flex:1;min-width:calc(50% - 4px);min-height:44px}
- /* A lone button keeps half the row (same width as in a pair) instead of spanning the card */
- .btn:only-child{flex:0 0 auto}
- header .label{display:none}
- header .ghost{min-width:44px;min-height:44px;padding:0;justify-content:center}
+ main{padding:28px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+ .intro{margin-bottom:20px}
+ .intro h2{font-size:28px}
+ .intro p{font-size:15px}
 }
 /* Phones only (about 360–412px). Several cards: compact two-column grid.
    A lone card spans both columns and keeps the normal full-width card styling. */
 @media (max-width:480px){
+ .tools{gap:4px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- main{padding:12px max(8px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
- .intro{margin-bottom:10px;padding:0 4px}
- .intro h2{font-size:20px;line-height:1.2}
+ main{padding:20px max(12px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+ .intro{margin-bottom:16px;padding:0 4px}
+ .intro h2{font-size:24px;line-height:1.2}
  .card:only-child{grid-column:1/-1}
- .card:only-child .body{padding:12px 14px 14px}
- .card:only-child p{font-size:13px}
+ .card:only-child .body{padding:14px 16px 16px}
  /* Compact cards (only when there are two or more). The only place the screenshot is cropped:
     anchored to the bottom so the player's hand stays visible. */
- .card:not(:only-child){border-radius:12px}
  .card:not(:only-child) .shot{height:72px;aspect-ratio:auto;object-position:50% 100%;flex:0 0 auto}
- .card:not(:only-child) .body{gap:6px;padding:8px 6px}
+ .card:not(:only-child) .body{gap:6px;padding:8px}
  .card:not(:only-child) .topline{gap:4px}
- .card:not(:only-child) h3{font-size:13px;line-height:1.25;min-width:0}
- .card:not(:only-child) .badge{font-size:9px;padding:1px 5px}
- .card:not(:only-child) p{flex:none;font-size:11px;line-height:1.35}
+ .card:not(:only-child) h3{font-size:13px;line-height:1.25}
+ .card:not(:only-child) .pill{font-size:9px;padding:2px 4px}
+ .card:not(:only-child) p{flex:none;font-size:11px;line-height:1.4}
  .card:not(:only-child) .meta{gap:4px}
- .card:not(:only-child) .chip{font-size:10px;padding:2px 5px;gap:3px}
- .card:not(:only-child) .actions{gap:4px;margin-top:auto}
- .card:not(:only-child) .btn{flex:1 1 0;min-width:44px;padding:0 4px;font-size:12px;white-space:nowrap}
- .card:not(:only-child) .btn .ico{display:none}
+ .card:not(:only-child) .chip{font-size:10px;padding:2px 5px}
+ .card:not(:only-child) .actions{margin-top:auto;padding-top:8px}
+ .card:not(:only-child) .btn{padding:0 6px;font-size:13px}
+ .card:not(:only-child) .btn svg{display:none}
+}
+/* Very narrow phones: keep logo + title + Preview + theme on one line without clipping */
+@media (max-width:374px){
+ header{gap:6px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
+ header h1{font-size:15px}
+ .brand{gap:6px}
 }
 /* Landscape phones: compact, non-sticky header so the card is not hidden behind it */
 @media (orientation:landscape) and (max-height:420px){
- header{position:static;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}
- header .logo{width:24px;height:24px}
- header h1{font-size:15px}
- header .ghost{min-height:44px}
- main{padding-top:10px}
- .intro{margin-bottom:10px}
- .intro h2{font-size:20px}
- .btn{min-height:44px}
+ header{position:static}
+ main{padding-top:16px}
+ .intro{margin-bottom:12px}
+ .intro h2{font-size:22px;margin-bottom:6px}
+ .intro p{font-size:14px}
+ footer{margin-top:24px}
 }
+@media (prefers-reduced-motion:reduce){.card,.card h3,.btn{transition:none}.btn:active{transform:none}}
 </style>
 </head>
 <body>
 <header>
- <span class="ico logo" style="--i:url(icons/layers.svg)" aria-hidden="true"></span>
- <h1>Newborg Game Labs</h1>
- <button class="ghost" id="theme" type="button" title="Theme: System / Light / Dark" aria-label="Cycle theme">
-  <span class="ico" id="themeIco" aria-hidden="true"></span><span class="label" id="themeLbl"></span>
- </button>
+ <a class="brand" href="./" aria-label="Newborg Game Labs home">
+  <img src="icons/favicon.svg" width="20" height="20" alt="">
+  <h1 class="brand-wordmark">Newborg Game Labs</h1>
+ </a>
+ <div class="tools">
+  <span class="pill" title="Preview: work in progress">Preview</span>
+  <button class="icon-btn" id="theme" type="button" aria-label="Theme: System. Switch to Light" title="Theme: System">
+   <svg data-mode="system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+   <svg data-mode="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+   <svg data-mode="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+  </button>
+ </div>
 </header>
 <main>
  <section class="intro">
@@ -137,7 +165,7 @@ a{color:var(--accent)}
   <article class="card">
    <img class="shot" src="images/pidro.webp" width="1280" height="720" alt="Pidro table during bidding: green felt with the robots' face-down cards stacked at both sides and empty trick slots at the top, a bid of 6 and a pass, bid buttons Pass and 7 to 14, and the player's nine cards sorted by suit at the bottom" loading="eager" decoding="async">
    <div class="body">
-    <div class="topline"><h3>Pidro</h3><span class="badge ver">v0.8.55</span></div>
+    <div class="topline"><h3>Pidro</h3><span class="pill">v0.8.55</span></div>
     <p>Finnish Pidro, the partnership trick-taking card game: bid, name trump and take the points. Play solo against three robots with adjustable skill, in Classic or Kokkola rules. Installable offline PWA.</p>
     <div class="meta">
      <span class="chip">Card game</span>
@@ -145,48 +173,45 @@ a{color:var(--accent)}
      <span class="chip">PWA</span>
     </div>
     <div class="actions">
-     <a class="btn" href="https://knybbe.github.io/pidro/"><span class="ico" style="--i:url(icons/launch.svg)" aria-hidden="true"></span>Play</a>    </div>
+     <a class="btn" href="https://knybbe.github.io/pidro/" aria-label="Play Pidro"><span>Play</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
    </div>
   </article>
  </section>
 
  <footer>
-  <p>Everything here is built with permissively licensed open source (MIT, OFL).
-  UI follows Trimble Modus&nbsp;2.0 · Modus Icons © Trimble (MIT) · Open Sans (OFL).</p>
-  <p>Newborg Game Labs · Source hub: <a href="https://github.com/knybbe/newborg-game-labs">newborg-game-labs</a></p>
+  <p>Newborg Game Labs · Preview · © 2026 Kim Nyberg. All rights reserved.</p>
+  <p>Source hub: <a href="https://github.com/knybbe/newborg-game-labs">newborg-game-labs</a></p>
  </footer>
 </main>
 <script>
-const KEY="ngl-theme", LEGACY=["nsl-theme"];
-const modes=["system","light","dark"], names=["System","Light","Dark"], icons=["contrast","sun","moon"];
-function modeIndex(v){return modes.indexOf(v)}
-function readTheme(){
-  try{
-    let i=modeIndex(localStorage.getItem(KEY));
-    if(i>=0)return i;
-    for(const k of LEGACY){i=modeIndex(localStorage.getItem(k));if(i>=0)return i}
-  }catch(e){}
-  return 0;
-}
-let m=readTheme();
+(function(){
+const KEY="yl:theme", modes=["system","light","dark"], names={system:"System",light:"Light",dark:"Dark"};
+const root=document.documentElement, btn=document.getElementById("theme"), mq=matchMedia("(prefers-color-scheme: dark)");
+const meta=document.querySelector('meta[name="theme-color"]');
+function read(){try{const v=localStorage.getItem(KEY);return modes.includes(v)?v:"system"}catch(e){return"system"}}
+let pref=read();
 function paint(){
-  document.documentElement.dataset.theme=modes[m];
-  themeIco.style.setProperty("--i",`url(icons/${icons[m]}.svg)`);
-  themeLbl.textContent=names[m];
-  theme.title=`Theme: ${names[m]} (System / Light / Dark)`;
+  const dark=pref==="dark"||(pref==="system"&&mq.matches);
+  root.dataset.theme=pref;
+  root.classList.toggle("dark",dark);
+  if(meta)meta.setAttribute("content",dark?"#080D1A":"#F0F6FF");
+  for(const s of btn.querySelectorAll("svg"))s.classList.toggle("on",s.dataset.mode===pref);
+  const next=modes[(modes.indexOf(pref)+1)%3];
+  btn.setAttribute("aria-label",`Theme: ${names[pref]}. Switch to ${names[next]}`);
+  btn.title=`Theme: ${names[pref]} (System / Light / Dark)`;
 }
-function apply(){
+btn.addEventListener("click",()=>{
+  pref=modes[(modes.indexOf(pref)+1)%3];
+  try{localStorage.setItem(KEY,pref)}catch(e){}
   paint();
-  try{localStorage.setItem(KEY,modes[m])}catch(e){}
-}
-theme.onclick=()=>{m=(m+1)%3;apply()};
-addEventListener("storage",ev=>{
-  if(ev.key!==KEY)return;
-  const i=modeIndex(ev.newValue);
-  if(i<0)return;
-  m=i;paint();
 });
-apply();
+/* Follow the OS setting live while the preference is System */
+mq.addEventListener("change",()=>{if(pref==="system")paint()});
+/* Keep other open tabs in sync */
+addEventListener("storage",ev=>{if(ev.key===KEY){pref=modes.includes(ev.newValue)?ev.newValue:"system";paint()}});
+paint();
+})();
 </script>
 </body>
 </html>
