@@ -7,8 +7,7 @@ Hub page for Newborg Game Labs: small browser games, phone-first with touch cont
 ## Games
 
 - **Pidro**: Finnish Pidro, the partnership trick-taking card game. Play solo against three robots in Classic or Kokkola rules. Installable offline PWA.
-  [Play](https://knybbe.github.io/pidro/) · [Source](https://github.com/knybbe/pidro)
-
+  [Play](https://knybbe.github.io/pidro/)
 ## Hosting
 
 GitHub Pages serves this repository straight from the `main` branch, root folder (`/`). There is no build and no Actions workflow. `.nojekyll` turns off Jekyll processing.

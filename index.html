@@ -76,6 +76,8 @@ a{color:var(--accent)}
  .intro h2{font-size:22px}
  .intro p{font-size:14px}
  .btn{flex:1;min-width:calc(50% - 4px);min-height:44px}
+ /* A lone button keeps half the row (same width as in a pair) instead of spanning the card */
+ .btn:only-child{flex:0 0 auto}
  header .label{display:none}
  header .ghost{min-width:44px;min-height:44px;padding:0;justify-content:center}
 }
@@ -143,9 +145,7 @@ a{color:var(--accent)}
      <span class="chip">PWA</span>
     </div>
     <div class="actions">
-     <a class="btn" href="https://knybbe.github.io/pidro/"><span class="ico" style="--i:url(icons/launch.svg)" aria-hidden="true"></span>Play</a>
-     <a class="btn secondary" href="https://github.com/knybbe/pidro"><span class="ico" style="--i:url(icons/folder-open.svg)" aria-hidden="true"></span>Source</a>
-    </div>
+     <a class="btn" href="https://knybbe.github.io/pidro/"><span class="ico" style="--i:url(icons/launch.svg)" aria-hidden="true"></span>Play</a>    </div>
    </div>
   </article>
  </section>
