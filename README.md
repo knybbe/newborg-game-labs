@@ -10,6 +10,8 @@ The hub is a **Preview**: work in progress, and it may change.
 
 - **Pidro**: Finnish Pidro, the partnership trick-taking card game. Play solo against three robots in Classic or Kokkola rules. Installable offline PWA.
   [Play](https://knybbe.github.io/pidro/)
+- **Pettu Lighthouse** (Preview): aim a lighthouse beam to guide boats past rocks you only see when lit. Five levels plus a seeded, shareable Daily Storm. Rust + WASM, touch-first.
+  [Play](https://knybbe.github.io/pettu-lighthouse/)
 
 ## Hosting
 
